@@ -183,9 +183,8 @@ function mountCover(startMusic) {
   mainContent.forEach((element) => { element.inert = true; });
   cover.hidden = false;
   document.body.style.overflow = "hidden";
-  select("break-seal").addEventListener("click", async () => {
+  select("break-seal").addEventListener("click", () => {
     dismiss();
-    await Promise.allSettled(cover.getAnimations().map((animation) => animation.finished));
     startMusic();
   });
   select("skip-cover").addEventListener("click", dismiss);
@@ -235,43 +234,16 @@ function mountCountdown() {
 }
 
 function mountMusic() {
-  const control = select("music");
-  const panel = select("soundtrack");
-  const video = select("music-video");
-  const label = select("music-label");
-
-  const start = () => {
-    if (!panel.hidden) return;
-    panel.hidden = false;
-    control.setAttribute("aria-expanded", "true");
-    label.textContent = "Stop music";
-
-    const player = document.createElement("iframe");
-    player.title = "Judi Jodi from Ramayana, official music video";
-    player.allow = "autoplay; encrypted-media; picture-in-picture";
-    player.allowFullscreen = true;
-    player.referrerPolicy = "strict-origin-when-cross-origin";
-    player.src = "https://www.youtube-nocookie.com/embed/2V9bmrLSM5Y?autoplay=1&playsinline=1";
-    video.append(player);
-  };
-
-  const stop = () => {
-    video.replaceChildren();
-    panel.hidden = true;
-    control.setAttribute("aria-expanded", "false");
-    label.textContent = "Play music";
-  };
-
-  control.hidden = false;
-  control.addEventListener("click", () => {
-    if (panel.hidden) start();
-    else stop();
+  const audio = select("soundtrack");
+  const stop = select("stop-music");
+  audio.volume = 0.35;
+  audio.addEventListener("playing", () => { stop.hidden = false; });
+  audio.addEventListener("pause", () => { stop.hidden = true; });
+  stop.addEventListener("click", () => {
+    audio.pause();
+    select("open-invite").focus({ preventScroll: true });
   });
-  select("close-music").addEventListener("click", () => {
-    stop();
-    control.focus();
-  });
-  return start;
+  return () => audio.play().catch(() => { stop.hidden = true; });
 }
 
 function mountShare() {

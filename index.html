@@ -109,14 +109,7 @@
       <a class="primary" href="#programme" id="reveal-programme">Explore the celebrations <span aria-hidden="true">↓</span></a>
     </div>
   </dialog>
-  <button class="music" type="button" id="music" aria-expanded="false" aria-controls="soundtrack" hidden><span aria-hidden="true">♫</span> <span id="music-label">Play music</span></button>
-  <aside class="soundtrack" id="soundtrack" aria-labelledby="soundtrack-title" hidden>
-    <div class="soundtrack-heading">
-      <p id="soundtrack-title">Judi Jodi <span>· Ramayana</span></p>
-      <button id="close-music" type="button" aria-label="Close music player">×</button>
-    </div>
-    <div id="music-video"></div>
-    <a href="https://www.youtube.com/watch?v=2V9bmrLSM5Y" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
-  </aside>
+  <button class="music" id="stop-music" type="button" hidden>Stop background music</button>
+  <audio id="soundtrack" src="assets/music.mp3" preload="none" loop></audio>
 </body>
 </html>
