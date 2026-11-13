@@ -213,15 +213,17 @@ function mountInvitation() {
 }
 
 function mountCountdown() {
-  const start = Date.parse(events.find((event) => event.id === "wedding").starts);
+  const weddingDayStart = Date.parse("2026-12-09T00:00:00+05:30");
+  const weddingDayEnd = Date.parse("2026-12-10T00:00:00+05:30");
   const tick = () => {
-    const seconds = Math.max(0, Math.ceil((start - Date.now()) / 1000));
+    const now = Date.now();
+    const seconds = Math.max(0, Math.ceil((weddingDayStart - now) / 1000));
     select("clock").hidden = seconds === 0;
     select("countdown-done").hidden = seconds > 0;
     if (seconds === 0) {
-      if (Date.now() >= Date.parse("2026-12-10T00:00:00+05:30")) {
-        select("countdown-done").textContent = "Thank you for celebrating with us.";
-      }
+      select("countdown-done").textContent = now < weddingDayEnd
+        ? "It’s our wedding day!"
+        : "Thank you for celebrating with us.";
       return;
     }
     select("days").textContent = Math.floor(seconds / 86400);
