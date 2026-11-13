@@ -13,4 +13,4 @@ npx vercel deploy --prod
 
 Select a new Vercel project for the wedding when prompted. The WhatsApp RSVP hands the guest a prepared message, which they send from their own WhatsApp account.
 
-Opening the wax seal starts a 40-second excerpt of “Mangal Rang” from Ramayana. Guests can also open the invitation silently. [Official music video](https://www.youtube.com/watch?v=z_e1d5_VVfw)
+Opening the wax seal starts the supplied 35-second invitation MP3, on repeat. Guests can also open the invitation silently. [Official music video](https://www.youtube.com/watch?v=z_e1d5_VVfw)
