@@ -77,19 +77,19 @@
     </section>
     <section class="rsvp wrap" id="rsvp" aria-labelledby="rsvp-title">
       <div class="rsvp-copy">
-        <p class="eyebrow">A reply to the Ojha family</p><h2 id="rsvp-title">Will you join us?</h2>
-        <p>Choose the events on your invitation. WhatsApp will open with your reply ready for you to send.</p>
-        <p class="family">Awaiting your gracious presence,<br><strong>Sulbha &amp; Virendra Ojha and the entire Ojha family</strong></p>
+        <p class="eyebrow">RSVP</p><h2 id="rsvp-title">Will you join us?</h2>
+        <p>If you’re attending, select the events you’ll join and include yourself in the guest count. Review your reply in WhatsApp, then tap Send to share it with Siddhant.</p>
+        <p class="family">With warm regards,<br><strong>Sulbha and Virendra Ojha</strong></p>
       </div>
       <form id="rsvp-form" class="rsvp-form" hidden>
         <label for="guest-name">Your name</label>
         <input id="guest-name" name="guestName" required maxlength="100" autocomplete="name" placeholder="Full name">
         <div class="form-row">
-          <div><label for="reply">Will you attend?</label><select id="reply" name="reply" required><option value="">Select a reply</option><option value="yes">Joyfully accepts</option><option value="no">Regretfully declines</option></select></div>
-          <div id="guest-field"><label for="guests">Total guests</label><input id="guests" name="guests" type="number" min="1" max="99" value="1" required></div>
+          <div><label for="reply">Will you attend?</label><select id="reply" name="reply" required><option value="">Select a reply</option><option value="yes">Yes, I’ll be there</option><option value="no">Sorry, I can’t attend</option></select></div>
+          <div id="guest-field"><label for="guests">Number of guests</label><input id="guests" name="guests" type="number" min="1" max="99" value="1" required></div>
         </div>
         <fieldset id="rsvp-events"><legend>Events you’ll attend</legend><div class="checklist" id="checklist"></div></fieldset>
-        <button class="primary" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
+        <button class="primary" type="submit">Review reply in WhatsApp <span aria-hidden="true">↗</span></button>
         <p class="form-status" id="rsvp-status" role="status"></p>
       </form>
       <noscript><p>Please reply directly to the family using the contact on your invitation.</p></noscript>

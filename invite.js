@@ -24,8 +24,8 @@ const events = [
   { id: "haldi", name: "Haldi", day: "07", starts: "2026-12-07T17:00:00+05:30", time: "5:00 PM", venue: "kanpur", note: "Join the family for the Haldi ceremony in Kanpur." },
   { id: "mehendi", name: "Mehendi", day: "07", starts: "2026-12-07T20:00:00+05:30", time: "8:00 PM", venue: "kanpur", note: "Spend the evening with us for Mehendi." },
   { id: "baraat", name: "Baraat departure", day: "08", starts: "2026-12-08T17:00:00+05:30", time: "5:00 PM", venue: "kanpur", note: "The bus departs from Pavani Villa in Kanpur for Maharaja Palace in Phagwara." },
-  { id: "wedding", name: "Wedding ceremony", day: "09", starts: "2026-12-09T20:00:00+05:30", time: "8:00 PM onwards", venue: "phagwara", note: "Join us for the wedding ceremony and bless the couple as they begin their married life." },
-  { id: "reception", name: "Reception & dinner", day: "12", starts: "2026-12-12T19:00:00+05:30", time: "7:00 PM onwards", venue: "reception", note: "Celebrate with us over dinner at The Anantya Resort in Kanpur." },
+  { id: "wedding", name: "Wedding ceremony", day: "09", starts: "2026-12-09T20:00:00+05:30", time: "8:00 PM", venue: "phagwara", note: "Join us for the wedding ceremony and bless the couple as they begin their married life." },
+  { id: "reception", name: "Reception & dinner", day: "12", starts: "2026-12-12T19:00:00+05:30", time: "7:00 PM", venue: "reception", note: "Celebrate with us over dinner at The Anantya Resort in Kanpur." },
 ];
 
 const select = (id) => document.getElementById(id);
@@ -159,8 +159,8 @@ function mountRsvp() {
       return;
     }
     const message = attending
-      ? `Hello! This is ${name}. I’m happy to RSVP for Siddhant and Mansi’s wedding celebrations.\nTotal guests: ${data.get("guests")}\nEvents: ${selectedEvents.join(", ")}`
-      : `Hello! This is ${name}. Thank you for inviting me to Siddhant and Mansi’s wedding celebrations. I’m sorry I won’t be able to attend.`;
+      ? `Hi Siddhant, this is ${name}. Thank you for the invitation! I’d love to join the celebrations.\nNumber of guests (including me): ${data.get("guests")}\nEvents: ${selectedEvents.join(", ")}`
+      : `Hi Siddhant, this is ${name}. Thank you for the invitation. I’m sorry I won’t be able to attend. Wishing you and Mansi a wonderful celebration!`;
     location.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
   });
 }
