@@ -98,6 +98,10 @@ dialog::backdrop{background:#381725ba;backdrop-filter:blur(3px)}
 .reveal-body{padding:36px 24px;text-align:center}
 .close{position:absolute;right:5px;top:4px;background:none;border:0;color:var(--red);font-size:1.5rem}
 .reveal-body h2{font-size:clamp(2.4rem,7vw,3.4rem);color:var(--red);margin:8px 0 15px}
+.reveal-couple{display:grid;justify-items:center;gap:8px;margin:17px 0}
+.reveal-couple h3{font-size:clamp(1.9rem,6vw,2.4rem);color:var(--red);margin-bottom:4px}
+.reveal-couple p{color:var(--muted);font-size:.9rem}
+.reveal-weds{font:italic 500 1.2rem/1.1 var(--display);color:var(--gold)}
 .reveal-date{margin:14px 0 18px;font-weight:700}
 .envelope{position:relative;overflow:hidden;margin:0 auto 16px;width:104px;height:64px;background:#ead4ad;border:1px solid #b99b69}
 .flap{height:100%;background:#dabc8a;clip-path:polygon(0 0,100% 0,50% 64%)}
