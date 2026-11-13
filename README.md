@@ -13,4 +13,4 @@ npx vercel deploy --prod
 
 Select a new Vercel project for the wedding when prompted. The WhatsApp RSVP hands the guest a prepared message, which they send from their own WhatsApp account.
 
-The soundtrack is “Indian Classical Music – Sitar Flute” by Aar_Music (Vishal Sehgal). [Pixabay track](https://pixabay.com/music/india-indian-classical-music-sitar-flute-298975/) · [Pixabay Content License](https://pixabay.com/service/license-summary/)
+The invitation uses the official YouTube embed for [“Judi Jodi” from Ramayana](https://www.youtube.com/watch?v=2V9bmrLSM5Y).

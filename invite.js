@@ -165,7 +165,7 @@ function mountRsvp() {
   });
 }
 
-function mountCover() {
+function mountCover(startMusic) {
   const cover = select("cover");
   const mainContent = document.querySelectorAll("body > .skip, body > header, body > main, body > footer, body > .music");
   if (location.hash) return;
@@ -183,7 +183,11 @@ function mountCover() {
   mainContent.forEach((element) => { element.inert = true; });
   cover.hidden = false;
   document.body.style.overflow = "hidden";
-  select("break-seal").addEventListener("click", dismiss);
+  select("break-seal").addEventListener("click", async () => {
+    dismiss();
+    await Promise.allSettled(cover.getAnimations().map((animation) => animation.finished));
+    startMusic();
+  });
   select("skip-cover").addEventListener("click", dismiss);
   cover.addEventListener("keydown", (event) => {
     if (event.key === "Escape") dismiss();
@@ -232,23 +236,42 @@ function mountCountdown() {
 
 function mountMusic() {
   const control = select("music");
-  const audio = select("soundtrack");
-  const sync = () => {
-    control.setAttribute("aria-pressed", String(!audio.paused));
-    select("music-label").textContent = audio.paused ? "Play music" : "Pause music";
+  const panel = select("soundtrack");
+  const video = select("music-video");
+  const label = select("music-label");
+
+  const start = () => {
+    if (!panel.hidden) return;
+    panel.hidden = false;
+    control.setAttribute("aria-expanded", "true");
+    label.textContent = "Stop music";
+
+    const player = document.createElement("iframe");
+    player.title = "Judi Jodi from Ramayana, official music video";
+    player.allow = "autoplay; encrypted-media; picture-in-picture";
+    player.allowFullscreen = true;
+    player.referrerPolicy = "strict-origin-when-cross-origin";
+    player.src = "https://www.youtube-nocookie.com/embed/2V9bmrLSM5Y?autoplay=1&playsinline=1";
+    video.append(player);
   };
-  audio.volume = 0.48;
-  audio.addEventListener("play", sync);
-  audio.addEventListener("pause", sync);
+
+  const stop = () => {
+    video.replaceChildren();
+    panel.hidden = true;
+    control.setAttribute("aria-expanded", "false");
+    label.textContent = "Play music";
+  };
+
   control.hidden = false;
-  control.addEventListener("click", async () => {
-    try {
-      if (audio.paused) await audio.play();
-      else audio.pause();
-    } catch {
-      select("music-label").textContent = "Music unavailable";
-    }
+  control.addEventListener("click", () => {
+    if (panel.hidden) start();
+    else stop();
   });
+  select("close-music").addEventListener("click", () => {
+    stop();
+    control.focus();
+  });
+  return start;
 }
 
 function mountShare() {
@@ -277,9 +300,9 @@ if (select("schedule")) {
   mountRsvp();
   mountInvitation();
   mountCountdown();
-  mountMusic();
+  const startMusic = mountMusic();
   mountShare();
-  mountCover();
+  mountCover(startMusic);
   const event = events.find(({ id }) => location.hash === `#${id}`);
   if (event) select(event.id).open = true;
 } else if (select("sundarkand-calendar")) {

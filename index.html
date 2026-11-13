@@ -17,9 +17,9 @@
       <p class="eyebrow" lang="hi">॥ श्री गणेशाय नमः ॥</p>
       <h2>Siddhant <i>&amp;</i> Mansi</h2>
       <button class="cover-seal" id="break-seal" type="button" aria-label="Break the wax seal and open the invitation">S<span>&amp;</span>M</button>
-      <p class="eyebrow cover-label">Tap the seal to open</p>
+      <p class="eyebrow cover-label">Tap the seal to open with music</p>
     </div>
-    <button class="cover-skip" id="skip-cover" type="button">Skip to the invitation ↓</button>
+    <button class="cover-skip" id="skip-cover" type="button">Open without music ↓</button>
   </section>
   <a class="skip" href="#invitation">Skip to invitation</a>
   <header class="header">
@@ -109,7 +109,14 @@
       <a class="primary" href="#programme" id="reveal-programme">Explore the celebrations <span aria-hidden="true">↓</span></a>
     </div>
   </dialog>
-  <button class="music" type="button" id="music" aria-pressed="false" hidden><span aria-hidden="true">♫</span> <span id="music-label">Play music</span></button>
-  <audio id="soundtrack" loop preload="none" src="assets/music.mp3"></audio>
+  <button class="music" type="button" id="music" aria-expanded="false" aria-controls="soundtrack" hidden><span aria-hidden="true">♫</span> <span id="music-label">Play music</span></button>
+  <aside class="soundtrack" id="soundtrack" aria-labelledby="soundtrack-title" hidden>
+    <div class="soundtrack-heading">
+      <p id="soundtrack-title">Judi Jodi <span>· Ramayana</span></p>
+      <button id="close-music" type="button" aria-label="Close music player">×</button>
+    </div>
+    <div id="music-video"></div>
+    <a href="https://www.youtube.com/watch?v=2V9bmrLSM5Y" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+  </aside>
 </body>
 </html>

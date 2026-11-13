@@ -93,6 +93,12 @@ footer{background:var(--burgundy);color:#fff4db}
 .footer-inner .monogram span{color:#f2cf88}
 .footer-button{background:none;color:inherit;border:0;padding:0}
 .music{position:fixed;z-index:5;bottom:16px;right:16px;border:1px solid #d7b479;background:var(--burgundy);color:white;border-radius:24px;padding:7px 12px;font-size:.77rem;box-shadow:0 3px 15px #38172555}
+.soundtrack{position:fixed;z-index:5;right:16px;bottom:60px;width:min(352px,calc(100% - 32px));padding:10px;border:1px solid var(--line);background:var(--paper);box-shadow:0 6px 28px #38172545;color:var(--red)}
+.soundtrack-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;font-weight:700}
+.soundtrack-heading span{color:var(--muted);font-weight:400}
+.soundtrack-heading button{border:0;background:none;color:var(--red);font-size:1.3rem;line-height:1}
+.soundtrack iframe{display:block;width:100%;min-height:200px;aspect-ratio:16/9;border:0}
+.soundtrack>a{font-size:.77rem}
 dialog{width:min(520px,calc(100% - 24px));max-height:calc(100% - 30px);border:5px double #d4aa69;padding:0;background:var(--paper);color:var(--ink)}
 dialog::backdrop{background:#381725ba;backdrop-filter:blur(3px)}
 .reveal-body{padding:36px 24px;text-align:center}
